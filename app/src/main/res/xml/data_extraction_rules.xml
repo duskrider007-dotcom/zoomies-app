@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+   Data extraction rules for Android 12+ (cloud backup and device-to-device transfer).
+   See https://developer.android.com/guide/topics/data/autobackup#xml-changes
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <!-- Legacy file from the removed AI feature (encrypted API key): kept out of backups. -->
+        <exclude domain="sharedpref" path="zoomies_ai.xml"/>
+        <!-- The Shell receipts link holds the script's secret key; keep it off the cloud. -->
+        <exclude domain="sharedpref" path="zoomies_receipts.xml"/>
+    </cloud-backup>
+    <device-transfer>
+        <!-- Legacy file from the removed AI feature (encrypted API key): kept out of backups. -->
+        <exclude domain="sharedpref" path="zoomies_ai.xml"/>
+        <!-- Same reason: the saved link is a bearer secret for the owner's Gmail receipts. -->
+        <exclude domain="sharedpref" path="zoomies_receipts.xml"/>
+    </device-transfer>
+</data-extraction-rules>

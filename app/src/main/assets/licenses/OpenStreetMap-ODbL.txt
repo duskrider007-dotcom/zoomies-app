@@ -1,0 +1,12 @@
+roads/bc.bin contains information from OpenStreetMap.
+
+© OpenStreetMap contributors
+https://www.openstreetmap.org/copyright
+
+The data is made available under the Open Database License (ODbL) 1.0:
+https://opendatacommons.org/licenses/odbl/1-0/
+
+roads/bc.bin is a derivative database: the drivable roads of the British Columbia extract from
+https://download.geofabrik.de with their speed limits, packed by
+tools/speed_limits/build_road_limits.py, which also fills in limits that are missing from the
+source and marks them as guessed. It is available under the same licence.

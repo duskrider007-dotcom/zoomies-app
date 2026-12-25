@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics=""><meta name="design_doc_mode" content="canvas"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0&amp;display=block"><style>body{margin:0;background:#e9ebe8;font-family:Manrope,system-ui,sans-serif}a{color:#2F4A3D}a:hover{color:#17201C}
+[data-theme="light"]{--bg:#F2F3F0;--bg2:#E3E8E4;--ink:#17201C;--muted:#56615B;--pine:#2F4A3D;--onpine:#F2F3F0;--chip:#FFFFFF;--line:rgba(23,32,28,.12);--gun:#4A5159;--accent:oklch(0.83 0.12 85);--ice:oklch(0.8 0.08 230);--ok:oklch(0.55 0.1 155);--ridge1:#C9D1CC;--ridge2:#DCE2DE}
+[data-theme="dark"]{--bg:#121916;--bg2:#1B2520;--ink:#EDF0EC;--muted:#9AA59F;--pine:#3C624F;--onpine:#F2F3F0;--chip:#212C27;--line:rgba(237,240,236,.13);--gun:#8A939A;--accent:oklch(0.83 0.12 85);--ice:oklch(0.8 0.08 230);--ok:oklch(0.72 0.1 155);--ridge1:#1A2420;--ridge2:#222E28}
+.dv-card div,.dv-olabel,.dv-tname,.dv-thd,.dv-turn>div>div{white-space:nowrap}
+@keyframes lugflash{0%,100%{opacity:.15}50%{opacity:1}}
+.dv-turn{padding:40px 44px 32px;border-bottom:1px solid rgba(0,0,0,.08);scroll-margin-top:16px}.dv-thd{display:flex;align-items:baseline;gap:10px;margin:0 0 20px}.dv-tid{font:600 10px ui-monospace,Menlo,monospace;padding:3px 7px;background:#1a1a1a;color:#fff;border-radius:4px;text-decoration:none}.dv-tname{font:600 13px/1.2 system-ui,sans-serif;color:#1a1a1a}.dv-opts{display:flex;flex-wrap:wrap;gap:36px;align-items:flex-start}.dv-opt{flex:none;display:flex;flex-direction:column;gap:9px;scroll-margin-top:16px}.dv-oid{font:600 10.5px ui-monospace,Menlo,monospace;padding:3px 7px;background:rgba(0,0,0,.08);color:#1a1a1a;border-radius:5px;text-decoration:none}.dv-olabel{display:flex;align-items:baseline;gap:8px;font:400 11px/1.3 system-ui,sans-serif;color:rgba(0,0,0,.55);max-width:360px}.dv-card{max-width:100%;border-radius:38px;box-shadow:0 0 0 8px #1b1f1d,0 20px 40px rgba(0,0,0,.25);overflow:hidden;margin:8px}.dv-opt:target .dv-oid{background:#2a78d6;color:#fff}.dv-next{margin:26px 0 0;font:12px/1.5 system-ui,sans-serif;color:rgba(0,0,0,.5)}.dv-note{font:13px/1.55 system-ui,sans-serif;color:#333;max-width:820px;margin:0 0 24px}</style></helmet>
+<section class="dv-turn" id="t2">
+<div class="dv-thd"><a class="dv-tid" href="#t2">2</a><span class="dv-tname">Switchback, refined (from <a class="dv-oid" href="#1b">1b</a>): phone + 1024×600 head unit, light + dark</span></div>
+<p class="dv-note">Design note: home shows only live readouts your real dash doesn't (L/100km at the top, then coolant, knock retard, engine load) plus Trips. Labels sit inside the bubbles. Diagnostics, Tuning and the 0–100 test live behind the center button. Tap the connection pill to cycle its states (in the app it opens the Bluetooth sheet). When lugging is detected the whole screen pulses red and tells you which gear to shift to. It triggers on its own every ~20 s, or use the button below.</p>
+<div style="display:flex;gap:10px;margin:0 0 20px"><div onClick="{{ toggleLug }}" style="cursor:pointer;font:600 12px system-ui;padding:8px 14px;border-radius:8px;background:#1a1a1a;color:#fff">{{ lugBtn }}</div></div>
+<div class="dv-opts">
+<sc-for list="{{ phones }}" as="p" hint-placeholder-count="2">
+<div class="dv-opt" id="{{ p.id }}"><div class="dv-olabel"><a class="dv-oid" href="#{{ p.id }}">{{ p.id }}</a>{{ p.name }}</div>
+<div class="dv-card" data-theme="{{ p.theme }}" style="width:360px;height:780px;position:relative;background:var(--bg);color:var(--ink);font-family:Manrope,sans-serif">
+  <div style="position:absolute;left:0;right:0;top:120px;height:260px;background:var(--ridge2);clip-path:polygon(0 60%,14% 30%,26% 48%,42% 8%,58% 40%,70% 22%,86% 52%,100% 30%,100% 100%,0 100%)"></div>
+  <div style="position:absolute;left:0;right:0;top:190px;height:600px;background:var(--ridge1);clip-path:polygon(0 18%,20% 6%,36% 16%,54% 2%,72% 14%,100% 4%,100% 100%,0 100%)"></div>
+  <div style="position:relative;display:flex;justify-content:space-between;align-items:center;padding:12px 24px 0;font-size:13px;font-weight:600"><span>9:41</span><div style="display:flex;gap:4px;align-items:center"><span style="font-family:'Material Symbols Rounded';font-size:16px;">signal_cellular_alt</span><span style="font-family:'Material Symbols Rounded';font-size:16px;">battery_full</span></div></div>
+  <div style="position:relative;display:flex;justify-content:space-between;align-items:center;padding:22px 20px 0 24px">
+    <div style="font-size:32px;line-height:1.05;font-weight:700;letter-spacing:-1px">Let’s roam.</div><div onClick="{{ cycleConn }}" style="height:44px;padding:0 14px 0 10px;border-radius:22px;background:{{ conn.bg }};color:{{ conn.ink }};border:1px solid {{ conn.border }};display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;cursor:pointer;transition:background .3s"><span style="font-family:'Material Symbols Rounded';font-size:20px;">{{ conn.icon }}</span>{{ conn.label }}</div>
+  </div>
+  <svg width="360" height="780" viewBox="0 0 360 780" style="position:absolute;inset:0;pointer-events:none"><polyline points="180,722 100,620 268,515 92,410 268,300 150,200" fill="none" stroke="var(--accent)" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" stroke-linejoin="round"></polyline></svg><div onClick="{{ p.h.dash }}" style="position: absolute; left: 23px; top: 114px; width: 164px; height: 164px; border-radius: 50%; background: {{ summitBg }}; color: #F2F3F0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; box-shadow: 0 12px 30px rgba(0,0,0,.25); transition: background .3s">
+    <div style="font-size:62px;font-weight:800;letter-spacing:-2px;line-height:1;font-variant-numeric:tabular-nums">{{ econShow }}</div>
+    <div style="font-size:15px;font-weight:700;opacity:.85">L/100 km</div><sc-if value="{{ p.sel.dash }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;border-radius:50%;background:rgba(10,15,12,.5);display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-size:44px;color:#fff">check</span></div></sc-if>
+  </div>
+  
+  
+  
+  <div onClick="{{ p.h.coolant }}" style="position:absolute;left:206px;top:238px;width:124px;height:124px;border-radius:50%;background:var(--chip);color:var(--ink);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.08);transition:background .3s"><div style="font-size:38px;font-weight:800;letter-spacing:-1px;line-height:1;font-variant-numeric:tabular-nums">{{ coolantShow }}<span style="font-size:21px;font-weight:700">°</span></div><div style="font-size:13px;font-weight:700;opacity:.75">Coolant</div><sc-if value="{{ p.sel.coolant }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;border-radius:50%;background:var(--pine);display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-size:37px;color:#fff">check</span></div></sc-if></div>
+  
+  <div onClick="{{ p.h.knock }}" style="position:absolute;left:30px;top:348px;width:124px;height:124px;border-radius:50%;background:var(--chip);color:var(--ink);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.08);transition:background .3s"><div style="font-size:38px;font-weight:800;letter-spacing:-1px;line-height:1;font-variant-numeric:tabular-nums">{{ knockShow }}<span style="font-size:21px;font-weight:700">°</span></div><div style="font-size:13px;font-weight:700;opacity:.75">Knock retard</div><sc-if value="{{ p.sel.knock }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;border-radius:50%;background:var(--pine);display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-size:37px;color:#fff">check</span></div></sc-if></div>
+  
+  <div onClick="{{ p.h.load }}" style="position:absolute;left:206px;top:453px;width:124px;height:124px;border-radius:50%;background:{{ loadBg }};color:{{ loadInk }};border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.08);transition:background .3s"><div style="font-size:38px;font-weight:800;letter-spacing:-1px;line-height:1;font-variant-numeric:tabular-nums">{{ loadShow }}<span style="font-size:21px;font-weight:700">%</span></div><div style="font-size:13px;font-weight:700;opacity:.75">Engine load</div><sc-if value="{{ p.sel.load }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;border-radius:50%;background:var(--pine);display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-size:37px;color:#fff">check</span></div></sc-if></div>
+  
+  <div onClick="{{ p.h.trips }}" style="position:absolute;left:45px;top:565px;width:110px;height:110px;border-radius:50%;background:var(--chip);color:var(--ink);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.08);transition:background .3s"><span style="font-family:'Material Symbols Rounded';font-size:44px;color:var(--ice)">route</span><div style="font-size:13px;font-weight:700;opacity:.75">Trips</div><sc-if value="{{ p.sel.trips }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;border-radius:50%;background:var(--pine);display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-size:33px;color:#fff">check</span></div></sc-if></div>
+  <sc-if value="{{ p.hasSel }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;right:20px;top:604px;background:var(--accent);color:#17201C;font-size:15px;font-weight:800;padding:12px 18px;border-radius:16px;display:flex;gap:6px;align-items:center">Go to {{ p.label }}<span style="font-family:'Material Symbols Rounded';font-size:20px;">arrow_forward</span></div></sc-if>
+  <div onClick="{{ p.reset }}" style="position:absolute;left:138px;top:680px;width:84px;height:84px;border-radius:50%;background:var(--accent);color:#17201C;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 0 8px var(--bg)"><span style="font-family:'Material Symbols Rounded';font-size:32px;">explore</span></div>
+  <sc-if value="{{ lugging }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 6px oklch(0.62 0.21 25),inset 0 0 90px oklch(0.62 0.21 25 / .55);animation:lugflash .7s ease-in-out infinite"></div>
+    <div style="position:absolute;left:14px;right:14px;top:40px;padding:14px 16px;border-radius:20px;background:oklch(0.55 0.2 25);color:#fff;display:flex;align-items:center;gap:12px;box-shadow:0 10px 24px rgba(0,0,0,.25)"><span style="font-family:'Material Symbols Rounded';font-size:30px;">warning</span><div style="display:flex;flex-direction:column"><div style="font-size:18px;font-weight:800">Lugging</div><div style="font-size:14px;font-weight:700">Shift down to 4</div></div></div>
+  </sc-if>
+</div></div>
+</sc-for>
+<sc-for list="{{ wides }}" as="p" hint-placeholder-count="2">
+<div class="dv-opt" id="{{ p.id }}"><div class="dv-olabel"><a class="dv-oid" href="#{{ p.id }}">{{ p.id }}</a>{{ p.name }}</div>
+<div class="dv-card" data-theme="{{ p.theme }}" style="width:1024px;height:600px;border-radius:22px;position:relative;background:var(--bg);color:var(--ink);font-family:Manrope,sans-serif">
+  <div style="position:absolute;left:0;right:0;top:90px;height:300px;background:var(--ridge2);clip-path:polygon(0 55%,8% 30%,17% 46%,29% 10%,41% 38%,52% 18%,63% 44%,75% 6%,87% 36%,100% 20%,100% 100%,0 100%)"></div>
+  <div style="position:absolute;left:0;right:0;top:170px;height:430px;background:var(--ridge1);clip-path:polygon(0 20%,12% 8%,26% 18%,40% 4%,56% 16%,70% 6%,84% 18%,100% 8%,100% 100%,0 100%)"></div>
+  <div style="position:absolute;left:36px;right:28px;top:26px;display:flex;justify-content:space-between;align-items:center">
+    <div style="font-size:40px;line-height:1;font-weight:700;letter-spacing:-1px">Let’s roam.</div>
+    <div style="display:flex;gap:16px;align-items:center"><div style="font-size:16px;font-weight:700;color:var(--muted)">9:41</div><div onClick="{{ cycleConn }}" style="height:44px;padding:0 14px 0 10px;border-radius:22px;background:{{ conn.bg }};color:{{ conn.ink }};border:1px solid {{ conn.border }};display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;cursor:pointer;transition:background .3s"><span style="font-family:'Material Symbols Rounded';font-size:20px;">{{ conn.icon }}</span>{{ conn.label }}</div></div>
+  </div>
+  <svg width="1024" height="600" viewBox="0 0 1024 600" style="position:absolute;inset:0;pointer-events:none"><polyline points="230,340 480,230 640,420 800,230 924,420" fill="none" stroke="var(--accent)" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" stroke-linejoin="round"></polyline><polyline points="512,548 640,420" fill="none" stroke="var(--accent)" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" stroke-linejoin="round"></polyline><div onClick="{{ p.reset }}" style="position: absolute; left: 470px; top: 492px; width: 88px; height: 88px; border-radius: 50%; background: var(--accent); color: #17201C; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 0 0 8px var(--bg)"><span style="font-family:'Material Symbols Rounded';font-size:33px;">explore</span></div></svg><div onClick="{{ p.h.knock }}" style="position: absolute; left: 554px; top: 317px; width: 176px; height: 176px; border-radius: 50%; background: var(--chip); color: var(--ink); border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; box-shadow: 0 8px 20px rgba(0,0,0,.08); transition: background .3s"><div style="font-size:52px;font-weight:800;letter-spacing:-1px;line-height:1;font-variant-numeric:tabular-nums">{{ knockShow }}<span style="font-size:29px;font-weight:700">°</span></div><div style="font-size:18px;font-weight:700;opacity:.75">Knock retard</div><sc-if value="{{ p.sel.knock }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;border-radius:50%;background:var(--pine);display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-size:53px;color:#fff">check</span></div></sc-if></div><div onClick="{{ p.h.coolant }}" style="position: absolute; left: 373px; top: 161px; width: 176px; height: 176px; border-radius: 50%; background: var(--chip); color: var(--ink); border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; box-shadow: 0 8px 20px rgba(0,0,0,.08); transition: background .3s"><div style="font-size:52px;font-weight:800;letter-spacing:-1px;line-height:1;font-variant-numeric:tabular-nums">{{ coolantShow }}<span style="font-size:29px;font-weight:700">°</span></div><div style="font-size:18px;font-weight:700;opacity:.75">Coolant</div><sc-if value="{{ p.sel.coolant }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;border-radius:50%;background:var(--pine);display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-size:53px;color:#fff">check</span></div></sc-if></div><div onClick="{{ p.h.dash }}" style="position: absolute; left: 54px; top: 218px; width: 280px; height: 280px; border-radius: 50%; background: {{ summitBg }}; color: #F2F3F0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; box-shadow: 0 12px 30px rgba(0,0,0,.25); transition: background .3s">
+    <div style="font-size:104px;font-weight:800;letter-spacing:-2px;line-height:1;font-variant-numeric:tabular-nums">{{ econShow }}</div>
+    <div style="font-size:25px;font-weight:700;opacity:.85">L/100 km</div><sc-if value="{{ p.sel.dash }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;border-radius:50%;background:rgba(10,15,12,.5);display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-size:44px;color:#fff">check</span></div></sc-if>
+  </div>
+  
+  
+  
+  
+  
+  
+  
+  <div onClick="{{ p.h.load }}" style="position:absolute;left:712px;top:142px;width:176px;height:176px;border-radius:50%;background:{{ loadBg }};color:{{ loadInk }};border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.08);transition:background .3s"><div style="font-size:52px;font-weight:800;letter-spacing:-1px;line-height:1;font-variant-numeric:tabular-nums">{{ loadShow }}<span style="font-size:29px;font-weight:700">%</span></div><div style="font-size:18px;font-weight:700;opacity:.75">Engine load</div><sc-if value="{{ p.sel.load }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;border-radius:50%;background:var(--pine);display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-size:53px;color:#fff">check</span></div></sc-if></div>
+  
+  <div onClick="{{ p.h.trips }}" style="position:absolute;left:854px;top:350px;width:140px;height:140px;border-radius:50%;background:var(--chip);color:var(--ink);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.08);transition:background .3s"><span style="font-family:'Material Symbols Rounded';font-size:52px;color:var(--ice)">route</span><div style="font-size:15px;font-weight:700;opacity:.75">Trips</div><sc-if value="{{ p.sel.trips }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;border-radius:50%;background:var(--pine);display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-size:42px;color:#fff">check</span></div></sc-if></div>
+  <sc-if value="{{ p.hasSel }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;left:36px;bottom:28px;background:var(--accent);color:#17201C;font-size:15px;font-weight:800;padding:12px 18px;border-radius:16px;display:flex;gap:6px;align-items:center">Go to {{ p.label }}<span style="font-family:'Material Symbols Rounded';font-size:20px;">arrow_forward</span></div></sc-if>
+  
+  <sc-if value="{{ lugging }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 6px oklch(0.62 0.21 25),inset 0 0 90px oklch(0.62 0.21 25 / .55); animation: lugflash .7s ease-in-out infinite; left: -9px; top: -5px"></div>
+    <div style="position:absolute;left:312px;right:312px;top:22px;padding:14px 16px;border-radius:20px;background:oklch(0.55 0.2 25);color:#fff;display:flex;align-items:center;gap:12px;box-shadow:0 10px 24px rgba(0,0,0,.25)"><span style="font-family:'Material Symbols Rounded';font-size:30px;">warning</span><div style="display:flex;flex-direction:column"><div style="font-size:18px;font-weight:800">Lugging</div><div style="font-size:14px;font-weight:700">Shift down to 4</div></div></div>
+  </sc-if>
+</div></div>
+</sc-for>
+</div>
+<p class="dv-next">Try next: "build every screen in this style" · "make the lugging alert louder or quieter" · "swap Trips for Sensors on home"</p>
+</section>
+<section class="dv-turn" id="t1">
+<div class="dv-thd"><a class="dv-tid" href="#t1">1</a><span class="dv-tname">Homepage directions — hub of circles + round center button</span></div>
+<p class="dv-note">Palette pulled from your photo: snow (#F2F3F0), frosted rock (#E3E8E4), spruce (#2F4A3D), gunmetal paint (#4A5159), with a warm trail-marker amber standing in for the inspo yellow, plus an icy headlight blue. Manrope for type, Material icons (same set the app uses). Every phone is live: tap a circle to select it, tap the sun/moon to switch theme, tap the center button to reset. <a class="dv-oid" href="#0">0</a> is the current Cockpit screen for reference.</p>
+<div class="dv-opts">
+
+<div class="dv-opt" id="1a"><div class="dv-olabel"><a class="dv-oid" href="#1a">1a</a>Trailhead: closest to the inspo. Scattered circles, each with a live value inside</div>
+<div class="dv-card" data-theme="{{ themeA }}" style="width:360px;height:780px;position:relative;background:var(--bg);color:var(--ink);font-family:Manrope,sans-serif;transition:background .3s">
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 24px 0;font-size:13px;font-weight:600;color:var(--ink)"><span>9:41</span><div style="display:flex;gap:4px;align-items:center"><span style="font-family:'Material Symbols Rounded';font-size:16px">signal_cellular_alt</span><span style="font-family:'Material Symbols Rounded';font-size:16px">battery_full</span></div></div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;padding:22px 24px 0">
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="font-size:36px;line-height:1.02;font-weight:700;letter-spacing:-1px">Where to<br>today?</div>
+      <div style="display:flex;gap:6px;align-items:center;font-size:12px;font-weight:600;color:var(--muted)"><span style="width:7px;height:7px;border-radius:50%;background:var(--ok)"></span>Mazda 3 · Live · {{ volts }}</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;align-items:center">
+      <div style="width:52px;height:52px;border-radius:50%;background:var(--pine);color:var(--onpine);display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-size:24px">bluetooth_connected</span></div>
+      <div onClick="{{ toggleA }}" style="width:40px;height:40px;border-radius:50%;background:var(--chip);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;cursor:pointer"><span style="font-family:'Material Symbols Rounded';font-size:20px">{{ iconA }}</span></div>
+    </div>
+  </div>
+  <div style="position:absolute;left:44px;top:250px;width:10px;height:10px;border-radius:50%;background:var(--bg2)"></div>
+  <div style="position:absolute;left:300px;top:470px;width:14px;height:14px;border-radius:50%;background:var(--bg2)"></div>
+  <div style="position:absolute;left:196px;top:590px;width:8px;height:8px;border-radius:50%;background:var(--accent);opacity:.7"></div>
+  <div style="position:absolute;left:30px;top:520px;width:18px;height:18px;border-radius:50%;background:var(--bg2)"></div>
+
+  <div onClick="{{ a.dash }}" style="position:absolute;left:22px;top:250px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer">
+    <div style="width:164px;height:164px;border-radius:50%;background:var(--pine);color:var(--onpine);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;box-shadow:0 12px 30px rgba(20,30,25,.18)">
+      <div style="font-size:56px;font-weight:800;letter-spacing:-2px;line-height:1;font-variant-numeric:tabular-nums">{{ speed }}</div>
+      <div style="font-size:12px;font-weight:700;opacity:.8">km/h · gear {{ gear }}</div>
+      <sc-if value="{{ aSel.dash }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;border-radius:50%;background:rgba(20,30,25,.45);display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-size:48px;color:#fff">check</span></div></sc-if>
+    </div>
+    <div style="font-size:15px;font-weight:700">Live dash</div>
+  </div>
+  <div onClick="{{ a.sensors }}" style="position:absolute;left:214px;top:196px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer">
+    <div style="width:112px;height:112px;border-radius:50%;background:var(--chip);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative">
+      <span style="font-family:'Material Symbols Rounded';font-size:30px;color:var(--pine)">sensors</span>
+      <div style="font-size:15px;font-weight:800">{{ coolant }}°C</div>
+      <div style="font-size:11px;font-weight:600;color:var(--muted)">coolant</div>
+      <sc-if value="{{ aSel.sensors }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;border-radius:50%;background:rgba(47,74,61,.85);display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-size:40px;color:#fff">check</span></div></sc-if>
+    </div>
+    <div style="font-size:14px;font-weight:700">Sensors</div>
+  </div>
+  <div onClick="{{ a.diag }}" style="position:absolute;left:224px;top:352px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer">
+    <div style="width:104px;height:104px;border-radius:50%;background:var(--bg2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative">
+      <span style="font-family:'Material Symbols Rounded';font-size:30px;color:var(--ok)">verified</span>
+      <div style="font-size:13px;font-weight:800">No codes</div>
+      <sc-if value="{{ aSel.diag }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;border-radius:50%;background:rgba(47,74,61,.85);display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-size:40px;color:#fff">check</span></div></sc-if>
+    </div>
+    <div style="font-size:14px;font-weight:700">Diagnostics</div>
+  </div>
+  <div onClick="{{ a.perf }}" style="position:absolute;left:40px;top:456px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer">
+    <div style="width:92px;height:92px;border-radius:50%;background:var(--gun);color:#F2F3F0;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative">
+      <span style="font-family:'Material Symbols Rounded';font-size:26px">timer</span>
+      <div style="font-size:14px;font-weight:800">9.4 s</div>
+      <sc-if value="{{ aSel.perf }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;border-radius:50%;background:rgba(47,74,61,.85);display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-size:36px;color:#fff">check</span></div></sc-if>
+    </div>
+    <div style="font-size:14px;font-weight:700">0–100</div>
+  </div>
+  <div onClick="{{ a.trips }}" style="position:absolute;left:150px;top:492px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer">
+    <div style="width:84px;height:84px;border-radius:50%;background:var(--ice);color:#17201C;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative">
+      <span style="font-family:'Material Symbols Rounded';font-size:26px">route</span>
+      <div style="font-size:13px;font-weight:800">412 km</div>
+      <sc-if value="{{ aSel.trips }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;border-radius:50%;background:rgba(47,74,61,.85);display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-size:36px;color:#fff">check</span></div></sc-if>
+    </div>
+    <div style="font-size:14px;font-weight:700">Trips</div>
+  </div>
+  <div onClick="{{ a.tune }}" style="position:absolute;left:258px;top:500px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer">
+    <div style="width:72px;height:72px;border-radius:50%;background:var(--chip);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;position:relative">
+      <span style="font-family:'Material Symbols Rounded';font-size:28px;color:var(--pine)">tune</span>
+      <sc-if value="{{ aSel.tune }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;border-radius:50%;background:rgba(47,74,61,.85);display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-size:32px;color:#fff">check</span></div></sc-if>
+    </div>
+    <div style="font-size:14px;font-weight:700">Tuning</div>
+  </div>
+
+  <div style="position:absolute;left:-60px;right:-60px;top:640px;height:400px;border-radius:50%;background:var(--bg2)"></div>
+  <sc-if value="{{ aHasSel }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;left:0;right:0;top:604px;display:flex;justify-content:center"><div style="background:var(--accent);color:#17201C;font-size:15px;font-weight:800;padding:12px 22px;border-radius:16px;display:flex;gap:6px;align-items:center;box-shadow:0 8px 20px rgba(0,0,0,.15)">Open {{ aLabel }}<span style="font-family:'Material Symbols Rounded';font-size:20px">arrow_forward</span></div></div>
+  </sc-if>
+  <div onClick="{{ resetA }}" style="position:absolute;left:130px;top:676px;width:100px;height:100px;border-radius:50%;background:var(--pine);color:var(--onpine);display:flex;align-items:center;justify-content:center;cursor:pointer"><span style="font-family:'Material Symbols Rounded';font-size:34px">apps</span></div>
+</div></div>
+
+<div class="dv-opt" id="1b"><div class="dv-olabel"><a class="dv-oid" href="#1b">1b</a>Switchback: the hub is a mountain road. Features are stops along the way, with live dash at the top</div>
+<div class="dv-card" data-theme="{{ themeB }}" style="width:360px;height:780px;position:relative;background:var(--bg);color:var(--ink);font-family:Manrope,sans-serif;transition:background .3s">
+  <div style="position:absolute;left:0;right:0;top:120px;height:260px;background:var(--ridge2);clip-path:polygon(0 60%,14% 30%,26% 48%,42% 8%,58% 40%,70% 22%,86% 52%,100% 30%,100% 100%,0 100%)"></div>
+  <div style="position:absolute;left:0;right:0;top:190px;height:600px;background:var(--ridge1);clip-path:polygon(0 18%,20% 6%,36% 16%,54% 2%,72% 14%,100% 4%,100% 100%,0 100%)"></div>
+  <div style="position:relative;display:flex;justify-content:space-between;align-items:center;padding:12px 24px 0;font-size:13px;font-weight:600"><span>9:41</span><div style="display:flex;gap:4px;align-items:center"><span style="font-family:'Material Symbols Rounded';font-size:16px">signal_cellular_alt</span><span style="font-family:'Material Symbols Rounded';font-size:16px">battery_full</span></div></div>
+  <div style="position:relative;display:flex;justify-content:space-between;align-items:flex-start;padding:22px 24px 0">
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <div style="font-size:12px;font-weight:700;letter-spacing:1.5px;color:var(--muted)">ZOOMIES · MAZDA 3</div>
+      <div style="font-size:32px;line-height:1.05;font-weight:700;letter-spacing:-1px">Let’s roam.</div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <div style="height:40px;padding:0 12px;border-radius:20px;background:var(--chip);border:1px solid var(--line);display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700"><span style="width:7px;height:7px;border-radius:50%;background:var(--ok)"></span>{{ volts }}</div>
+      <div onClick="{{ toggleB }}" style="width:40px;height:40px;border-radius:50%;background:var(--chip);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;cursor:pointer"><span style="font-family:'Material Symbols Rounded';font-size:20px">{{ iconB }}</span></div>
+    </div>
+  </div>
+  <svg width="360" height="780" viewBox="0 0 360 780" style="position:absolute;inset:0;pointer-events:none"><polyline points="180,740 110,620 255,548 95,468 265,388 88,306 214,228" fill="none" stroke="var(--accent)" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>
+
+  <div onClick="{{ b.dash }}" style="position:absolute;left:150px;top:164px;display:flex;align-items:center;gap:10px;cursor:pointer">
+    <div style="width:130px;height:130px;border-radius:50%;background:var(--pine);color:var(--onpine);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;box-shadow:0 12px 30px rgba(0,0,0,.25)">
+      <div style="font-size:11px;font-weight:700;letter-spacing:1px;opacity:.8">LIVE</div>
+      <div style="font-size:48px;font-weight:800;letter-spacing:-2px;line-height:1;font-variant-numeric:tabular-nums">{{ speed }}</div>
+      <div style="font-size:11px;font-weight:700;opacity:.8">km/h · {{ econ }} L</div>
+      <sc-if value="{{ bSel.dash }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;border-radius:50%;background:rgba(10,15,12,.5);display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-size:44px;color:#fff">check</span></div></sc-if>
+    </div>
+  </div>
+  <div onClick="{{ b.sensors }}" style="position:absolute;left:50px;top:268px;display:flex;align-items:center;gap:10px;cursor:pointer">
+    <div style="width:76px;height:76px;border-radius:50%;background:var(--chip);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;position:relative"><span style="font-family:'Material Symbols Rounded';font-size:30px;color:var(--ice)">sensors</span><sc-if value="{{ bSel.sensors }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;border-radius:50%;background:var(--pine);display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-size:32px;color:#fff">check</span></div></sc-if></div>
+    <div style="display:flex;flex-direction:column"><div style="font-size:15px;font-weight:700">Sensors</div><div style="font-size:12px;font-weight:600;color:var(--muted)">{{ coolant }}°C coolant</div></div>
+  </div>
+  <div onClick="{{ b.diag }}" style="position:absolute;left:118px;top:350px;display:flex;flex-direction:row-reverse;align-items:center;gap:10px;cursor:pointer">
+    <div style="width:76px;height:76px;border-radius:50%;background:var(--chip);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;position:relative"><span style="font-family:'Material Symbols Rounded';font-size:30px;color:var(--ok)">verified</span><sc-if value="{{ bSel.diag }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;border-radius:50%;background:var(--pine);display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-size:32px;color:#fff">check</span></div></sc-if></div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end"><div style="font-size:15px;font-weight:700">Diagnostics</div><div style="font-size:12px;font-weight:600;color:var(--muted)">All clear</div></div>
+  </div>
+  <div onClick="{{ b.perf }}" style="position:absolute;left:57px;top:430px;display:flex;align-items:center;gap:10px;cursor:pointer">
+    <div style="width:76px;height:76px;border-radius:50%;background:var(--chip);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;position:relative"><span style="font-family:'Material Symbols Rounded';font-size:30px;color:var(--accent)">timer</span><sc-if value="{{ bSel.perf }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;border-radius:50%;background:var(--pine);display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-size:32px;color:#fff">check</span></div></sc-if></div>
+    <div style="display:flex;flex-direction:column"><div style="font-size:15px;font-weight:700">0–100 test</div><div style="font-size:12px;font-weight:600;color:var(--muted)">Best 9.4 s</div></div>
+  </div>
+  <div onClick="{{ b.trips }}" style="position:absolute;left:125px;top:510px;display:flex;flex-direction:row-reverse;align-items:center;gap:10px;cursor:pointer">
+    <div style="width:76px;height:76px;border-radius:50%;background:var(--chip);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;position:relative"><span style="font-family:'Material Symbols Rounded';font-size:30px;color:var(--ice)">route</span><sc-if value="{{ bSel.trips }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;border-radius:50%;background:var(--pine);display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-size:32px;color:#fff">check</span></div></sc-if></div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end"><div style="font-size:15px;font-weight:700">Trips</div><div style="font-size:12px;font-weight:600;color:var(--muted)">412 km this week</div></div>
+  </div>
+  <div onClick="{{ b.tune }}" style="position:absolute;left:78px;top:588px;display:flex;align-items:center;gap:10px;cursor:pointer">
+    <div style="width:64px;height:64px;border-radius:50%;background:var(--chip);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;position:relative"><span style="font-family:'Material Symbols Rounded';font-size:26px;color:var(--gun)">tune</span><sc-if value="{{ bSel.tune }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;border-radius:50%;background:var(--pine);display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-size:28px;color:#fff">check</span></div></sc-if></div>
+    <div style="display:flex;flex-direction:column"><div style="font-size:15px;font-weight:700">Tuning</div><div style="font-size:12px;font-weight:600;color:var(--muted)">Profile &amp; units</div></div>
+  </div>
+  <sc-if value="{{ bHasSel }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;right:20px;top:672px;background:var(--accent);color:#17201C;font-size:15px;font-weight:800;padding:12px 18px;border-radius:16px;display:flex;gap:6px;align-items:center">Go to {{ bLabel }}<span style="font-family:'Material Symbols Rounded';font-size:20px">arrow_forward</span></div>
+  </sc-if>
+  <div onClick="{{ resetB }}" style="position:absolute;left:138px;top:698px;width:84px;height:84px;border-radius:50%;background:var(--accent);color:#17201C;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 0 8px var(--bg)"><span style="font-family:'Material Symbols Rounded';font-size:32px">explore</span></div>
+</div></div>
+
+<div class="dv-opt" id="1c"><div class="dv-olabel"><a class="dv-oid" href="#1c">1c</a>Contour: live gauge at the centre, features orbiting it on topo-map rings. Built to be read at a glance</div>
+<div class="dv-card" data-theme="{{ themeC }}" style="width:360px;height:780px;position:relative;background:var(--bg);color:var(--ink);font-family:Manrope,sans-serif;transition:background .3s">
+  <div style="position:absolute;left:0;top:220px;width:360px;height:360px;display:flex;align-items:center;justify-content:center;pointer-events:none">
+    <div style="position:absolute;width:340px;height:330px;border-radius:48% 52% 50% 46%;border:1px solid var(--line)"></div>
+    <div style="position:absolute;width:270px;height:276px;border-radius:52% 46% 50% 54%;border:1px solid var(--line)"></div>
+    <div style="position:absolute;width:420px;height:400px;border-radius:50% 46% 52% 48%;border:1px solid var(--line)"></div>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 24px 0;font-size:13px;font-weight:600"><span>9:41</span><div style="display:flex;gap:4px;align-items:center"><span style="font-family:'Material Symbols Rounded';font-size:16px">signal_cellular_alt</span><span style="font-family:'Material Symbols Rounded';font-size:16px">battery_full</span></div></div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;padding:22px 24px 0">
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <div style="font-size:30px;line-height:1.05;font-weight:700;letter-spacing:-1px">Easy on<br>the throttle</div>
+      <div style="display:flex;gap:6px;align-items:center;font-size:12px;font-weight:600;color:var(--muted)"><span style="width:7px;height:7px;border-radius:50%;background:var(--ok)"></span>BT live · {{ volts }} · 42 ms</div>
+    </div>
+    <div onClick="{{ toggleC }}" style="width:44px;height:44px;border-radius:50%;background:var(--chip);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;cursor:pointer"><span style="font-family:'Material Symbols Rounded';font-size:20px">{{ iconC }}</span></div>
+  </div>
+
+  <div onClick="{{ c.dash }}" style="position:absolute;left:95px;top:315px;width:170px;height:170px;border-radius:50%;background:var(--pine);color:var(--onpine);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 0 10px var(--bg2),0 16px 34px rgba(0,0,0,.2)">
+    <svg width="170" height="170" viewBox="0 0 170 170" style="position:absolute;inset:0;transform:rotate(135deg)"><circle cx="85" cy="85" r="76" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="6" stroke-dasharray="358 478" stroke-linecap="round"></circle><circle cx="85" cy="85" r="76" fill="none" stroke="var(--accent)" stroke-width="6" stroke-dasharray="{{ econDash }}" stroke-linecap="round"></circle></svg>
+    <div style="font-size:52px;font-weight:800;letter-spacing:-2px;line-height:1;font-variant-numeric:tabular-nums">{{ econ }}</div>
+    <div style="font-size:12px;font-weight:700;opacity:.85">L/100 km</div>
+    <div style="font-size:12px;font-weight:700;margin-top:6px;color:var(--accent)">target 5.8</div>
+    <sc-if value="{{ cSel.dash }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;border-radius:50%;background:rgba(10,15,12,.5);display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-size:44px;color:#fff">check</span></div></sc-if>
+  </div>
+  <div onClick="{{ c.sensors }}" style="position:absolute;left:14px;top:268px;width:100px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer"><div style="width:74px;height:74px;border-radius:50%;background:var(--chip);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;position:relative"><span style="font-family:'Material Symbols Rounded';font-size:30px;color:var(--pine)">sensors</span><sc-if value="{{ cSel.sensors }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;border-radius:50%;background:var(--pine);display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-size:30px;color:#fff">check</span></div></sc-if></div><div style="font-size:14px;font-weight:700">Sensors</div></div>
+  <div onClick="{{ c.diag }}" style="position:absolute;left:130px;top:196px;width:100px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer"><div style="width:74px;height:74px;border-radius:50%;background:var(--chip);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;position:relative"><span style="font-family:'Material Symbols Rounded';font-size:30px;color:var(--ok)">verified</span><sc-if value="{{ cSel.diag }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;border-radius:50%;background:var(--pine);display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-size:30px;color:#fff">check</span></div></sc-if></div><div style="font-size:14px;font-weight:700">Diagnostics</div></div>
+  <div onClick="{{ c.perf }}" style="position:absolute;left:246px;top:268px;width:100px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer"><div style="width:74px;height:74px;border-radius:50%;background:var(--chip);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;position:relative"><span style="font-family:'Material Symbols Rounded';font-size:30px;color:var(--gun)">timer</span><sc-if value="{{ cSel.perf }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;border-radius:50%;background:var(--pine);display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-size:30px;color:#fff">check</span></div></sc-if></div><div style="font-size:14px;font-weight:700">0–100</div></div>
+  <div onClick="{{ c.trips }}" style="position:absolute;left:246px;top:452px;width:100px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer"><div style="width:74px;height:74px;border-radius:50%;background:var(--chip);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;position:relative"><span style="font-family:'Material Symbols Rounded';font-size:30px;color:var(--pine)">route</span><sc-if value="{{ cSel.trips }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;border-radius:50%;background:var(--pine);display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-size:30px;color:#fff">check</span></div></sc-if></div><div style="font-size:14px;font-weight:700">Trips</div></div>
+  <div onClick="{{ c.tune }}" style="position:absolute;left:14px;top:452px;width:100px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer"><div style="width:74px;height:74px;border-radius:50%;background:var(--chip);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;position:relative"><span style="font-family:'Material Symbols Rounded';font-size:30px;color:var(--gun)">tune</span><sc-if value="{{ cSel.tune }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;border-radius:50%;background:var(--pine);display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-size:30px;color:#fff">check</span></div></sc-if></div><div style="font-size:14px;font-weight:700">Tuning</div></div>
+
+  <div style="position:absolute;left:24px;right:24px;top:562px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+    <div style="display:flex;flex-direction:column;align-items:center;padding:10px 0;border-radius:18px;background:var(--chip);border:1px solid var(--line)"><div style="font-size:22px;font-weight:800;font-variant-numeric:tabular-nums">{{ speed }}</div><div style="font-size:11px;font-weight:600;color:var(--muted)">km/h</div></div>
+    <div style="display:flex;flex-direction:column;align-items:center;padding:10px 0;border-radius:18px;background:var(--chip);border:1px solid var(--line)"><div style="font-size:22px;font-weight:800">{{ gear }}</div><div style="font-size:11px;font-weight:600;color:var(--muted)">gear</div></div>
+    <div style="display:flex;flex-direction:column;align-items:center;padding:10px 0;border-radius:18px;background:var(--chip);border:1px solid var(--line)"><div style="font-size:22px;font-weight:800;font-variant-numeric:tabular-nums">{{ rpm }}</div><div style="font-size:11px;font-weight:600;color:var(--muted)">rpm</div></div>
+  </div>
+  <div style="position:absolute;left:-40px;right:-40px;top:680px;height:300px;border-radius:50%;background:var(--bg2)"></div>
+  <sc-if value="{{ cHasSel }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;left:24px;top:704px;background:var(--accent);color:#17201C;font-size:14px;font-weight:800;padding:11px 16px;border-radius:16px;display:flex;gap:4px;align-items:center">{{ cLabel }}<span style="font-family:'Material Symbols Rounded';font-size:18px">arrow_forward</span></div>
+  </sc-if>
+  <div onClick="{{ resetC }}" style="position:absolute;left:140px;top:694px;width:80px;height:80px;border-radius:50%;background:var(--pine);color:var(--onpine);display:flex;align-items:center;justify-content:center;cursor:pointer"><span style="font-family:'Material Symbols Rounded';font-size:30px">apps</span></div>
+</div></div>
+
+<div class="dv-opt" id="0"><div class="dv-olabel"><a class="dv-oid" href="#0">0</a>Current: Dashboard → Cockpit, rebuilt from DashboardScreen.kt, TopBar.kt, EcoDialGauge.kt, SpeedHudGauge.kt</div>
+<div class="dv-card" style="width:360px;height:780px;position:relative;background:#090C11;color:#F1F5F9;font-family:Roboto,system-ui,sans-serif;display:flex;flex-direction:column">
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:36px 16px 10px;background:#131923;border:1px solid #263347">
+    <div style="display:flex;gap:8px;align-items:center"><div style="width:32px;height:32px;border-radius:8px;background:rgba(0,230,118,.15);border:1px solid #00E676;display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-size:18px;color:#00E676">speed</span></div><div style="display:flex;flex-direction:column"><div style="font-size:15px;font-weight:900;letter-spacing:1px">ZOOMIES</div><div style="font-size:10px;font-weight:600;color:#00E5FF">2012 Mazda 3 GS-SKY (2.0L 6MT)</div></div></div>
+    <div style="display:flex;gap:6px;align-items:center"><div style="display:flex;gap:5px;align-items:center;padding:4px 8px;border-radius:20px;background:rgba(0,230,118,.12);border:1px solid rgba(0,230,118,.5)"><span style="width:6px;height:6px;border-radius:50%;background:#00E676"></span><span style="font-size:9px;font-weight:800;color:#00E676">BT • LIVE</span></div><span style="font-family:'Material Symbols Rounded';font-size:16px;color:#94A3B8">sync</span></div>
+  </div>
+  <div style="flex:1;overflow:hidden;padding:0 14px;display:flex;flex-direction:column;align-items:center">
+    <div style="display:flex;width:100%;margin:10px 0 12px;padding:3px;border-radius:10px;background:#131923;border:1px solid #263347;box-sizing:border-box">
+      <div style="flex:1;text-align:center;padding:6px 0;border-radius:8px;background:rgba(0,230,118,.18);border:1px solid #00E676;font-size:11px;font-weight:700;color:#00E676">Cockpit</div>
+      <div style="flex:1;text-align:center;padding:6px 0;font-size:11px;font-weight:500;color:#94A3B8">HUD Big</div>
+      <div style="flex:1;text-align:center;padding:6px 0;font-size:11px;font-weight:500;color:#94A3B8">Telemetry</div>
+      <div style="flex:1;text-align:center;padding:6px 0;font-size:11px;font-weight:500;color:#94A3B8">Live Graph</div>
+    </div>
+    <div style="width:240px;height:240px;position:relative;display:flex;align-items:center;justify-content:center">
+      <svg width="240" height="240" viewBox="0 0 240 240" style="position:absolute;inset:0;transform:rotate(140deg)"><circle cx="120" cy="120" r="96" fill="none" stroke="#263347" stroke-width="16" stroke-dasharray="436 603" stroke-linecap="round"></circle><circle cx="120" cy="120" r="96" fill="none" stroke="#00E676" stroke-width="16" stroke-dasharray="{{ curDash }}" stroke-linecap="round"></circle></svg>
+      <div style="display:flex;flex-direction:column;align-items:center"><div style="font-size:44px;font-weight:800;color:#00E676;letter-spacing:-1px">{{ econ }}</div><div style="font-size:14px;font-weight:700">L/100KM</div><div style="font-size:10px;font-weight:600;color:#64748B;margin-top:4px">TARGET: 5.8 L/100km</div></div>
+    </div>
+    <div style="width:100%;height:145px;position:relative;display:flex;align-items:center;justify-content:center;margin-top:4px">
+      <div style="position:absolute;left:24px;right:24px;top:10px;height:240px;border-radius:50%;border:8px solid #263347;border-bottom-color:transparent;border-left-color:#00E5FF;box-sizing:border-box;transform:rotate(-20deg)"></div>
+      <div style="display:flex;flex-direction:column;align-items:center;padding-top:16px;position:relative"><div style="display:flex;gap:12px;align-items:center"><div style="font-size:58px;font-weight:900;letter-spacing:-2px">{{ speed }}</div><div style="display:flex;flex-direction:column;align-items:center;padding:4px 10px;border-radius:8px;background:rgba(38,51,71,.4);border:1.5px solid #263347"><div style="font-size:8px;font-weight:700;color:#64748B">GEAR</div><div style="font-size:22px;font-weight:900;color:#00E676">{{ gear }}</div></div></div><div style="font-size:12px;font-weight:700;color:#00E5FF;letter-spacing:1px">KM/H • {{ rpm }} RPM</div></div>
+    </div>
+    <div style="display:flex;gap:8px;width:100%;margin-top:12px">
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;padding:10px;border-radius:10px;background:#131923;border:1px solid #263347"><div style="font-size:9px;font-weight:700;color:#64748B">FUEL FLOW</div><div style="font-size:18px;font-weight:900">2.31 <span style="font-size:10px;color:#FFB300">L/h</span></div></div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;padding:10px;border-radius:10px;background:#131923;border:1px solid #263347"><div style="font-size:9px;font-weight:700;color:#64748B">ECO SCORE</div><div style="font-size:18px;font-weight:900">82 <span style="font-size:10px;color:#00E676">/100</span></div></div>
+    </div>
+  </div>
+  <div style="display:flex;background:#131923;border:1px solid #263347;padding:10px 0 18px">
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><div style="padding:3px 14px;border-radius:14px;background:rgba(0,230,118,.15)"><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#00E676">speed</span></div><span style="font-size:9px;font-weight:700;color:#00E676">Dashboard</span></div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#64748B;padding:3px 0">format_list_bulleted</span><span style="font-size:9px;color:#94A3B8">Sensors</span></div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#64748B;padding:3px 0">build</span><span style="font-size:9px;color:#94A3B8">Diagnostics</span></div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#64748B;padding:3px 0">timer</span><span style="font-size:9px;color:#94A3B8">Perf</span></div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#64748B;padding:3px 0">route</span><span style="font-size:9px;color:#94A3B8">Trips</span></div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#64748B;padding:3px 0">tune</span><span style="font-size:9px;color:#94A3B8">Tuning</span></div>
+  </div>
+</div></div>
+
+</div>
+<p class="dv-next">Try next: "go with <a class="dv-oid" href="#1a">1a</a> and build every screen" · "<a class="dv-oid" href="#1c">1c</a> layout, but with the switchback trail from <a class="dv-oid" href="#1b">1b</a>" · "make dark the default"</p>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { dark: { a: false, b: true, c: false }, sel: { a: null, b: null, c: null }, t: 0 };
+  componentDidMount() { this.iv = setInterval(() => this.setState(s => ({ t: s.t + 1 })), 1000); }
+  componentWillUnmount() { clearInterval(this.iv); }
+  renderVals() {
+    const t = this.state.t;
+    const speed = Math.round(64 + 6 * Math.sin(t / 3) + 2 * Math.sin(t * 1.7));
+    const econN = 5.6 + 0.9 * Math.sin(t / 2.3) + 0.3 * Math.cos(t * 1.3);
+    const econ = econN.toFixed(1);
+    const gear = speed > 62 ? 6 : 5;
+    const rpm = Math.round(speed * (gear === 6 ? 29.5 : 36)).toLocaleString();
+    const labels = { dash: 'Live dash', sensors: 'Sensors', diag: 'Diagnostics', perf: '0–100 test', trips: 'Trips', tune: 'Tuning' };
+    const keys = Object.keys(labels);
+    const mk = (o) => {
+      const h = {}, sel = {};
+      keys.forEach(k => {
+        h[k] = () => this.setState(s => ({ sel: { ...s.sel, [o]: s.sel[o] === k ? null : k } }));
+        sel[k] = this.state.sel[o] === k;
+      });
+      return [h, sel];
+    };
+    const [a, aSel] = mk('a'), [b, bSel] = mk('b'), [c, cSel] = mk('c');
+    const toggle = (o) => () => this.setState(s => ({ dark: { ...s.dark, [o]: !s.dark[o] } }));
+    const reset = (o) => () => this.setState(s => ({ sel: { ...s.sel, [o]: null } }));
+    const d = this.state.dark;
+    const frac = Math.min(1, econN / 12);
+    const CONNS = [
+      { label: 'Live', icon: 'bluetooth_connected', bg: 'var(--chip)', ink: 'var(--ink)', border: 'var(--line)' },
+      { label: 'Linking', icon: 'bluetooth_searching', bg: 'var(--ice)', ink: '#17201C', border: 'transparent' },
+      { label: 'Engine off', icon: 'bluetooth', bg: 'var(--accent)', ink: '#17201C', border: 'transparent' },
+      { label: 'Retry', icon: 'error', bg: 'oklch(0.55 0.2 25)', ink: '#fff', border: 'transparent' },
+      { label: 'Offline', icon: 'bluetooth_disabled', bg: 'var(--chip)', ink: 'var(--muted)', border: 'var(--line)' }
+    ];
+    const ci = this.state.conn || 0, live = ci === 0;
+    const lugging = live && (this.state.forceLug || (t % 20 >= 14 && t % 20 < 18));
+    const RED = 'oklch(0.55 0.2 25)';
+    const load = lugging ? 91 : Math.round(38 + 10 * Math.sin(t / 2.7));
+    const knock = lugging ? '2.5' : (Math.max(0, Math.sin(t / 4)) * 0.8).toFixed(1);
+    const labels2 = { dash: 'Live dash', coolant: 'Sensors', knock: 'Sensors', load: 'Live dash', diag: 'Diagnostics', trips: 'Trips' };
+    const sel2 = this.state.sel2 || {};
+    const phone = (id, theme, name) => {
+      const h = {}, sel = {};
+      Object.keys(labels2).forEach(k => {
+        h[k] = () => this.setState(s => { const cur = (s.sel2 || {})[id]; return { sel2: { ...(s.sel2 || {}), [id]: cur === k ? null : k } }; });
+        sel[k] = sel2[id] === k;
+      });
+      return { id, theme, name, h, sel, hasSel: !!sel2[id], label: labels2[sel2[id]] || '', reset: () => this.setState(s => ({ sel2: { ...(s.sel2 || {}), [id]: null } })) };
+    };
+    return {
+      phones: [phone('2a', 'light', 'Light: snow day'), phone('2b', 'dark', 'Dark: night drive')],
+      wides: [phone('2c', 'light', 'Head unit (landscape), light'), phone('2d', 'dark', 'Head unit (landscape), dark')],
+      lugging, load, knock,
+      conn: CONNS[ci], cycleConn: () => this.setState(s => ({ conn: ((s.conn || 0) + 1) % CONNS.length })),
+      econShow: live ? econ : '—', loadShow: live ? load : '—', knockShow: live ? knock : '—', coolantShow: live ? 88 + (t % 7 > 3 ? 1 : 0) : '—',
+      summitBg: lugging ? RED : 'var(--pine)',
+      loadBg: lugging ? RED : 'var(--chip)', loadInk: lugging ? '#fff' : 'var(--ink)',
+      toggleLug: () => this.setState(s => ({ forceLug: !s.forceLug })),
+      lugBtn: this.state.forceLug ? 'Stop lugging' : 'Simulate lugging',
+      speed, econ, gear, rpm, volts: '12.6V', coolant: 88 + (t % 7 > 3 ? 1 : 0),
+      econDash: `${(358 * frac).toFixed(0)} 478`,
+      curDash: `${(436 * Math.min(1, econ / 20)).toFixed(0)} 603`,
+      a, b, c, aSel, bSel, cSel,
+      aHasSel: !!this.state.sel.a, bHasSel: !!this.state.sel.b, cHasSel: !!this.state.sel.c,
+      aLabel: labels[this.state.sel.a] || '', bLabel: labels[this.state.sel.b] || '', cLabel: labels[this.state.sel.c] || '',
+      themeA: d.a ? 'dark' : 'light', themeB: d.b ? 'dark' : 'light', themeC: d.c ? 'dark' : 'light',
+      iconA: d.a ? 'light_mode' : 'dark_mode', iconB: d.b ? 'light_mode' : 'dark_mode', iconC: d.c ? 'light_mode' : 'dark_mode',
+      toggleA: toggle('a'), toggleB: toggle('b'), toggleC: toggle('c'),
+      resetA: reset('a'), resetB: reset('b'), resetC: reset('c')
+    };
+  }
+}
+</script>
+</body>
+</html>

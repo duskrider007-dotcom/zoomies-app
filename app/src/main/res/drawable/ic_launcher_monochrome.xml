@@ -1,0 +1,12 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Gauge arc: 240 degree sweep, centre (54,56), r=26 -->
+    <path android:pathData="M31.48,69 A26,26 0 1,1 76.52,69" android:strokeColor="#FFFFFFFF" android:strokeWidth="4.5" android:strokeLineCap="round"/>
+    <!-- Red zone: last 60 degrees of the sweep -->
+    <path android:pathData="M76.52,43 A26,26 0 0,1 76.52,69" android:strokeColor="#FFFFFFFF" android:strokeWidth="4.5" android:strokeLineCap="round"/>
+    <!-- Ticks -->
+    <path android:pathData="M38.85,64.75L36.25,66.25M38.85,47.25L36.25,45.75M54,38.5L54,35.5M69.15,47.25L71.75,45.75M69.15,64.75L71.75,66.25" android:strokeColor="#FFFFFFFF" android:strokeWidth="2" android:strokeLineCap="round"/>
+    <!-- Needle -->
+    <path android:pathData="M65,36.95L55.91,57.1L52.09,54.9Z" android:fillColor="#FFFFFFFF"/>
+    <!-- Hub -->
+    <path android:pathData="M54,56m-4.2,0a4.2,4.2 0,1 1,8.4 0a4.2,4.2 0,1 1,-8.4 0" android:fillColor="#FFFFFFFF"/>
+</vector>

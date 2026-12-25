@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+   Backup rules for Android 11 and below (auto backup).
+   See https://developer.android.com/guide/topics/data/autobackup
+   Note: this file is ignored for devices older than API 31.
+-->
+<full-backup-content>
+    <!--
+      Legacy file from the removed AI feature (encrypted API key): a restored ciphertext
+      could never be decrypted on another phone, so keep the whole prefs file out of backups
+      (and out of the cloud).
+    -->
+    <exclude domain="sharedpref" path="zoomies_ai.xml"/>
+    <!--
+      The Shell receipts link contains the script's secret key. Anyone with it can read the fuel
+      lines of the owner's Shell receipts, so it must never leave this phone in a backup.
+    -->
+    <exclude domain="sharedpref" path="zoomies_receipts.xml"/>
+</full-backup-content>
